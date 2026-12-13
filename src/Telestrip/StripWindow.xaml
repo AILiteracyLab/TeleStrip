@@ -1,0 +1,29 @@
+<Window x:Class="Telestrip.StripWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Telestrip"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        ResizeMode="NoResize" Width="760" Height="132">
+    <Border x:Name="Panel" Background="#FF050505" CornerRadius="0,0,24,24">
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem x:Name="PlayItem" Header="Play" Click="OnPlayClick"/>
+                <MenuItem x:Name="RestartItem" Header="Back to start" Click="OnRestartClick"/>
+                <Separator/>
+                <MenuItem x:Name="HideItem" Header="Hide from screen share" IsCheckable="True" Click="OnHideClick"/>
+                <Separator/>
+                <MenuItem Header="Quit Telestrip" Click="OnQuitClick"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+        <Grid>
+            <Canvas x:Name="Viewport" ClipToBounds="True" Margin="30,6,30,10">
+                <TextBlock x:Name="ScriptText" TextWrapping="Wrap" Foreground="#FFF5F5F5"
+                           FontFamily="Segoe UI" FontSize="27" FontWeight="SemiBold"
+                           LineStackingStrategy="BlockLineHeight" LineHeight="38"/>
+            </Canvas>
+            <Ellipse x:Name="StateDot" Width="7" Height="7" Margin="0,0,14,10"
+                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="#FF6B6B6B"/>
+        </Grid>
+    </Border>
+</Window>
