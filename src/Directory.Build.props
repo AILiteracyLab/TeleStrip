@@ -1,0 +1,9 @@
+<Project>
+  <!-- Release builds carry no debug info and no source revision, so a published
+       Telestrip.dll does not embed the build machine's folder paths. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

@@ -2,6 +2,7 @@
 # Dev loop against a Windows PC over ssh (set TELESTRIP_WIN_HOST): sync | build | run [args] | stop | shot <name> | setup
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
+WIN_HOST="${TELESTRIP_WIN_HOST:?set TELESTRIP_WIN_HOST to the ssh name of your Windows PC}"
 WIN='%USERPROFILE%\telestrip'
 PS='powershell -NoProfile -ExecutionPolicy Bypass -Command'
 b64() { printf '%s' "$1" | base64 -w0; }

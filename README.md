@@ -43,6 +43,7 @@ The app ships as one zip inside Setup (about 470 files); Setup records what it u
 ## Dev loop (edit on Linux or macOS, build and run on a Windows PC over ssh)
 
 ```bash
+export TELESTRIP_WIN_HOST=my-windows-pc   # the ssh name of the Windows PC
 scripts/dev-win.sh setup            # once: register the two interactive-session tasks
 scripts/dev-win.sh sync && scripts/dev-win.sh build
 scripts/dev-win.sh run [--show-in-capture] [--play] [script.txt]

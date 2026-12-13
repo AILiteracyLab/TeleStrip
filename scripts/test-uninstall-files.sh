@@ -3,6 +3,7 @@
 # with an extra user file that must survive. Never touches the live install, registry or shortcuts.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
+WIN_HOST="${TELESTRIP_WIN_HOST:?set TELESTRIP_WIN_HOST to the ssh name of your Windows PC}"
 block=$(awk '/--- remove installed files/{f=1;next} /--- end remove installed files/{f=0} f' "$REPO/installer/Uninstall.ahk")
 harness=$(cat <<AHK
 #Requires AutoHotkey v2.0
