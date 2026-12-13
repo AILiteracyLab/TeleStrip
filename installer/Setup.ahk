@@ -2,7 +2,7 @@
 #SingleInstance Force
 
 /**
- * Telestrip Setup. Same design and behaviour as the other AI Literacy Lab
+ * TeleStrip Setup. Same design and behaviour as the other AI Literacy Lab
  * installers (Popper, AI Text Tools, Simple Transcriber, Terminal Talk).
  * One file: the app (a self-contained .NET build, as build\Telestrip.zip), the
  * uninstaller and the icon are packed inside it with FileInstall. Installs for
@@ -11,17 +11,17 @@
  * Build with scripts\build-all.bat.
  */
 
-;@Ahk2Exe-SetName Telestrip Setup
-;@Ahk2Exe-SetDescription Telestrip Setup
-;@Ahk2Exe-SetVersion 0.5.0
+;@Ahk2Exe-SetName TeleStrip Setup
+;@Ahk2Exe-SetDescription TeleStrip Setup
+;@Ahk2Exe-SetVersion 0.5.1
 ;@Ahk2Exe-SetCopyright Copyright (c) 2026 Jamie Bykov-Brett
 ;@Ahk2Exe-SetCompanyName Bykov-Brett Enterprises
 ;@Ahk2Exe-SetMainIcon ..\assets\telestrip.ico
 
 DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
 
-global APP_NAME := "Telestrip"
-global APP_VERSION := "0.5.0"
+global APP_NAME := "TeleStrip"
+global APP_VERSION := "0.5.1"
 global PUBLISHER := "Jamie Bykov-Brett"
 global UNINSTALL_KEY := "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Telestrip"
 global RUN_KEY := "HKCU\Software\Microsoft\Windows\CurrentVersion\Run"
@@ -36,7 +36,7 @@ global InstallDone := false
 global ExePath := ""
 global Opts := {startup: true, startMenu: true, desktop: false, launch: true}
 
-; "Telestrip-Setup.exe /upgrade": no wizard, keep the existing choices, then open Telestrip again.
+; "TeleStrip-Setup.exe /upgrade": no wizard, keep the existing choices, then open TeleStrip again.
 global Upgrading := false
 for arg in A_Args
     if RegExMatch(arg, "i)^[/-]{1,2}upgrade$")
@@ -51,15 +51,15 @@ RunUpgrade() {
     global MainGui, Opts
     Opts := {
         startup: RegValueExists(RUN_KEY, "Telestrip"),
-        startMenu: FileExist(A_Programs "\Telestrip.lnk") != "",
-        desktop: FileExist(A_Desktop "\Telestrip.lnk") != "",
+        startMenu: FileExist(A_Programs "\TeleStrip.lnk") != "",
+        desktop: FileExist(A_Desktop "\TeleStrip.lnk") != "",
         launch: true
     }
     MainGui := Gui("-MaximizeBox -MinimizeBox", "Updating " APP_NAME)
     MainGui.SetFont("s10 c1F2328", "Segoe UI")
     MainGui.BackColor := "FFFFFF"
     MainGui.SetFont("Bold s12")
-    MainGui.Add("Text", "x20 y18 w360", "Updating Telestrip to " APP_VERSION)
+    MainGui.Add("Text", "x20 y18 w360", "Updating TeleStrip to " APP_VERSION)
     MainGui.SetFont("Norm s10")
     MainGui.Add("Text", "x20 y50 w360 h40 vStatus", "Starting...")
     MainGui.Add("Progress", "x20 y95 w360 h18 vBar c" ACCENT, 0)
@@ -140,29 +140,29 @@ Title(step, text) {
 
 BuildWelcome() {
     Title(1, "Welcome to " APP_NAME)
-    Add(1, "Text", "x200 y60 w330", "Telestrip puts your script in a strip right under your webcam. It follows your voice as you read, and stays out of your screen share.")
+    Add(1, "Text", "x200 y60 w330", "TeleStrip puts your script in a strip right under your webcam. It follows your voice as you read, and stays out of your screen share.")
     notice := "
     (
 LICENCE
-Telestrip is licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International. You may share it unchanged, with credit, for non-commercial use. The full text is in LICENSE.txt in the install folder.
+TeleStrip is licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International. You may share it unchanged, with credit, for non-commercial use. The full text is in LICENSE.txt in the install folder.
 
 PROVIDED AS IS
-Telestrip comes with no warranty of any kind.
+TeleStrip comes with no warranty of any kind.
 
 HIDDEN FROM SCREEN SHARING
-Telestrip asks Windows to leave the strip out of screen sharing, recordings and screenshots. Windows applies this to most capture tools, but Telestrip cannot promise it for every app. Try it on a test call with your own call app before you rely on it.
+TeleStrip asks Windows to leave the strip out of screen sharing, recordings and screenshots. Windows applies this to most capture tools, but TeleStrip cannot promise it for every app. Try it on a test call with your own call app before you rely on it.
 
 YOUR MICROPHONE
-While Telestrip is listening, it uses your microphone to follow your reading. Speech recognition runs on this computer. Your voice is not recorded, stored or sent anywhere.
+While TeleStrip is listening, it uses your microphone to follow your reading. Speech recognition runs on this computer. Your voice is not recorded, stored or sent anywhere.
 
 UPDATES
-Once a week Telestrip asks GitHub whether a newer version has been published. It sends nothing else. Turn this off in the tray menu.
+Once a week TeleStrip asks GitHub whether a newer version has been published. It sends nothing else. Turn this off in the tray menu.
 
 POWERPOINT
-With "Follow PowerPoint notes" on, Telestrip reads the speaker notes of the presentation you have open. It never changes your presentation.
+With "Follow PowerPoint notes" on, TeleStrip reads the speaker notes of the presentation you have open. It never changes your presentation.
 
 THIRD-PARTY SOFTWARE
-Telestrip includes Vosk, its English speech model, NAudio and the Microsoft .NET runtime, under their own licences (Apache 2.0 and MIT). The details are in THIRD_PARTY_NOTICES.txt in the install folder.
+TeleStrip includes Vosk, its English speech model, NAudio and the Microsoft .NET runtime, under their own licences (Apache 2.0 and MIT). The details are in THIRD_PARTY_NOTICES.txt in the install folder.
     )"
     Add(1, "Edit", "x200 y120 w330 h185 ReadOnly Multi -WantReturn", notice)
     cb := Add(1, "Checkbox", "x200 y315 w330 vAccept", "I accept the licence and these notices")
@@ -171,20 +171,20 @@ Telestrip includes Vosk, its English speech model, NAudio and the Microsoft .NET
 
 BuildLocation() {
     Title(2, "Choose a folder")
-    Add(2, "Text", "x200 y65 w330", "Telestrip installs for your Windows account only, so it does not need administrator rights.")
+    Add(2, "Text", "x200 y65 w330", "TeleStrip installs for your Windows account only, so it does not need administrator rights.")
     Add(2, "Edit", "x200 y115 w250 r1 vPathEdit", InstallPath)
     Add(2, "Button", "x460 y114 w70 h26", "Bro&wse...").OnEvent("Click", Browse)
-    Add(2, "Text", "x200 y160 w330 c666666", "It needs about 260 MB, including its offline speech model. Your settings and last script stay in %AppData%\Telestrip. Setup does not change them.")
+    Add(2, "Text", "x200 y160 w330 c666666", "It needs about 260 MB, including its offline speech model. Your settings and last script stay in %AppData%\TeleStrip. Setup does not change them.")
 }
 
 BuildOptions() {
     Title(3, "Options")
-    Add(3, "Checkbox", "x200 y70 w330 vStartup Checked", "Start Telestrip when I sign in to Windows")
+    Add(3, "Checkbox", "x200 y70 w330 vStartup Checked", "Start TeleStrip when I sign in to Windows")
     Add(3, "Text", "x218 y92 w312 c666666", "It waits in the tray, by the clock, with the strip hidden. Ctrl+Alt+T shows it, and an open PowerPoint deck fills it with your notes.")
-    Add(3, "Checkbox", "x200 y150 w330 vStartMenu Checked", "Add Telestrip to the Start menu")
+    Add(3, "Checkbox", "x200 y150 w330 vStartMenu Checked", "Add TeleStrip to the Start menu")
     Add(3, "Checkbox", "x200 y175 w330 vDesktop", "Add a desktop shortcut")
-    Add(3, "Checkbox", "x200 y200 w330 vLaunch Checked", "Open Telestrip when setup finishes")
-    Add(3, "Text", "x200 y245 w330 c666666", "You can change the startup option later from Telestrip's tray menu.")
+    Add(3, "Checkbox", "x200 y200 w330 vLaunch Checked", "Open TeleStrip when setup finishes")
+    Add(3, "Text", "x200 y245 w330 c666666", "You can change the startup option later from TeleStrip's tray menu.")
 }
 
 BuildInstall() {
@@ -229,7 +229,7 @@ Go(delta) {
 
 Browse(*) {
     MainGui.Opt("+OwnDialogs")
-    dir := DirSelect("*" MainGui["PathEdit"].Value, 3, "Choose where to install Telestrip")
+    dir := DirSelect("*" MainGui["PathEdit"].Value, 3, "Choose where to install TeleStrip")
     if dir != ""
         MainGui["PathEdit"].Value := RegExReplace(dir, "\\Telestrip$") "\Telestrip"
 }
@@ -244,13 +244,13 @@ Status(text, pct) {
     MainGui["Bar"].Value := pct
 }
 
-; Telestrip runs as Telestrip.exe once installed. Ask it to close (WM_CLOSE to
+; TeleStrip runs as Telestrip.exe once installed. Ask it to close (WM_CLOSE to
 ; its strip window exits the app), then make sure it has gone.
-CloseTelestrip() {
+CloseTeleStrip() {
     if !ProcessExist("Telestrip.exe")
         return true
     MainGui.Opt("+OwnDialogs")
-    if !Upgrading && MsgBox("Telestrip is running. Setup will close it and open it again afterwards.", APP_NAME " Setup", "OKCancel Icon!") != "OK"
+    if !Upgrading && MsgBox("TeleStrip is running. Setup will close it and open it again afterwards.", APP_NAME " Setup", "OKCancel Icon!") != "OK"
         return false
     DetectHiddenWindows(true)
     for hwnd in WinGetList("ahk_exe Telestrip.exe")
@@ -277,9 +277,9 @@ Install() {
     global ExePath, InstallDone
     MainGui["CancelBtn"].Enabled := false
     try {
-        Status("Closing Telestrip if it is running...", 5)
-        if !CloseTelestrip() {
-            Status("Setup stopped. Telestrip is still running.", 0)
+        Status("Closing TeleStrip if it is running...", 5)
+        if !CloseTeleStrip() {
+            Status("Setup stopped. TeleStrip is still running.", 0)
             MainGui["CancelBtn"].Enabled := true
             return
         }
@@ -303,16 +303,15 @@ Install() {
             throw Error("Telestrip.exe is missing after unpacking.")
 
         Status("Adding shortcuts...", 70)
-        startMenu := A_Programs "\Telestrip.lnk"
-        desktop := A_Desktop "\Telestrip.lnk"
+        startMenu := A_Programs "\TeleStrip.lnk"
+        desktop := A_Desktop "\TeleStrip.lnk"
+        ; Remove first: an overwritten shortcut keeps its old name's letter case (Telestrip before 0.5.1).
+        try FileDelete(startMenu)
+        try FileDelete(desktop)
         if Opts.startMenu
             FileCreateShortcut(ExePath, startMenu, InstallPath, , "Teleprompter strip under your webcam", ExePath)
-        else
-            try FileDelete(startMenu)
         if Opts.desktop
             FileCreateShortcut(ExePath, desktop, InstallPath, , "Teleprompter strip under your webcam", ExePath)
-        else
-            try FileDelete(desktop)
 
         Status("Registering with Windows...", 85)
         if Opts.startup
@@ -335,10 +334,10 @@ Install() {
 
         InstallDone := true
         if Upgrading {
-            Status("Telestrip is up to date. Opening it again...", 100)
+            Status("TeleStrip is up to date. Opening it again...", 100)
             return
         }
-        Status("Telestrip is installed in " InstallPath ".`n`nIt lives in the tray, by the clock. Ctrl+Alt+T shows the strip, Ctrl+Alt+P pastes a script, and an open PowerPoint deck fills it with your speaker notes.", 100)
+        Status("TeleStrip is installed in " InstallPath ".`n`nIt lives in the tray, by the clock. Ctrl+Alt+T shows the strip, Ctrl+Alt+P pastes a script, and an open PowerPoint deck fills it with your speaker notes.", 100)
         MainGui["Status"].Move(, , , 120)
         MainGui["Bar"].Move(, 195)
         MainGui["CancelBtn"].Text := "&Finish"

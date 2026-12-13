@@ -1,7 +1,7 @@
 <Window x:Class="Telestrip.StripWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Telestrip"
+        Title="TeleStrip"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         Topmost="True" ShowInTaskbar="False" ShowActivated="False"
         ResizeMode="NoResize" Width="760" Height="132" AllowDrop="True">
@@ -19,7 +19,7 @@
                 <MenuItem x:Name="HideItem" Header="Hide from screen share" IsCheckable="True" Click="OnHideClick"/>
                 <Separator/>
                 <MenuItem Header="Hide strip" InputGestureText="Ctrl+Alt+T" Click="OnHideStripClick"/>
-                <MenuItem Header="Quit Telestrip" Click="OnQuitClick"/>
+                <MenuItem Header="Quit TeleStrip" Click="OnQuitClick"/>
             </ContextMenu>
         </Border.ContextMenu>
         <Grid>

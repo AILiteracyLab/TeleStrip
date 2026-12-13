@@ -3,7 +3,7 @@
 SetTitleMatchMode(3)
 global Dev := EnvGet("USERPROFILE") "\telestrip\.dev"
 global InstallDir := EnvGet("LOCALAPPDATA") "\Programs\Telestrip"
-global Setup := EnvGet("USERPROFILE") "\telestrip\build\Telestrip-Setup.exe"
+global Setup := EnvGet("USERPROFILE") "\telestrip\build\TeleStrip-Setup.exe"
 
 Log(msg) => FileAppend(FormatTime(, "HH:mm:ss") " " msg "`n", Dev "\driver.log")
 Shot(title, name) => RunWait('powershell -NoProfile -ExecutionPolicy Bypass -File "' EnvGet("USERPROFILE") '\telestrip\scripts\win\shot-window.ps1" "' title '" ' name, , "Hide")
@@ -14,39 +14,39 @@ Fail(msg) {
 
 ; ---- uninstall ----
 Run('"' InstallDir '\Uninstall.exe"')
-if !WinWait("Uninstall Telestrip", , 15)
+if !WinWait("Uninstall TeleStrip", , 15)
     Fail("uninstall window did not open")
 Sleep(800)
-Shot("Uninstall Telestrip", "u1-uninstall")
-ControlClick("&Uninstall", "Uninstall Telestrip")
-if !WinWait("Uninstall Telestrip", "has been removed", 30)
+Shot("Uninstall TeleStrip", "u1-uninstall")
+ControlClick("&Uninstall", "Uninstall TeleStrip")
+if !WinWait("Uninstall TeleStrip", "has been removed", 30)
     Fail("no 'removed' message")
 Log("uninstall: removed message shown")
-ControlClick("OK", "Uninstall Telestrip", "has been removed")
+ControlClick("OK", "Uninstall TeleStrip", "has been removed")
 Sleep(6000)
 Log("after uninstall: folder=" (DirExist(InstallDir) ? "STILL THERE" : "gone") " running=" (ProcessExist("Telestrip.exe") ? "YES" : "no"))
 
 ; ---- install ----
 Run('"' Setup '"')
-if !WinWait("Telestrip Setup", , 20)
+if !WinWait("TeleStrip Setup", , 20)
     Fail("setup window did not open")
 Sleep(800)
-Shot("Telestrip Setup", "s1-welcome")
-Log("next enabled before accepting: " ControlGetEnabled("&Next >", "Telestrip Setup"))
-ControlClick("I accept the licence and these notices", "Telestrip Setup")
+Shot("TeleStrip Setup", "s1-welcome")
+Log("next enabled before accepting: " ControlGetEnabled("&Next >", "TeleStrip Setup"))
+ControlClick("I accept the licence and these notices", "TeleStrip Setup")
 Sleep(400)
-Log("next enabled after accepting: " ControlGetEnabled("&Next >", "Telestrip Setup"))
-ControlClick("&Next >", "Telestrip Setup")
+Log("next enabled after accepting: " ControlGetEnabled("&Next >", "TeleStrip Setup"))
+ControlClick("&Next >", "TeleStrip Setup")
 Sleep(600)
-Shot("Telestrip Setup", "s2-location")
-ControlClick("&Next >", "Telestrip Setup")
+Shot("TeleStrip Setup", "s2-location")
+ControlClick("&Next >", "TeleStrip Setup")
 Sleep(600)
-Shot("Telestrip Setup", "s3-options")
-ControlClick("&Install", "Telestrip Setup")
+Shot("TeleStrip Setup", "s3-options")
+ControlClick("&Install", "TeleStrip Setup")
 finished := false
 loop 180 {
     try {
-        if ControlGetEnabled("&Finish", "Telestrip Setup") {
+        if ControlGetEnabled("&Finish", "TeleStrip Setup") {
             finished := true
             break
         }
@@ -56,8 +56,8 @@ loop 180 {
 if !finished
     Fail("install did not finish")
 Sleep(500)
-Shot("Telestrip Setup", "s4-done")
-ControlClick("&Finish", "Telestrip Setup")
+Shot("TeleStrip Setup", "s4-done")
+ControlClick("&Finish", "TeleStrip Setup")
 Sleep(4000)
 Log("after install: running=" (ProcessExist("Telestrip.exe") ? "yes" : "NO"))
 ExitApp(0)

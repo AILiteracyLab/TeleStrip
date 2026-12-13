@@ -2,7 +2,7 @@
 setlocal
 
 echo ========================================
-echo Telestrip - Build All
+echo TeleStrip - Build All
 echo ========================================
 
 set "PROJECT_ROOT=%~dp0.."
@@ -18,7 +18,7 @@ if not exist "%TELESTRIP_MODEL%\am" (
 )
 
 if exist "%APP_DIR%" rmdir /s /q "%APP_DIR%"
-echo Publishing Telestrip (self-contained, win-x64)...
+echo Publishing TeleStrip (self-contained, win-x64)...
 dotnet publish "%PROJECT_ROOT%\src\Telestrip\Telestrip.csproj" -c Release -r win-x64 --self-contained true -o "%APP_DIR%" -nologo -v q
 if errorlevel 1 (
     echo ERROR: publish failed

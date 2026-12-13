@@ -38,13 +38,13 @@ public sealed class TrayIcon : IDisposable
         menu.Items.Add(Item("Check for updates", null, () => _ = updates.CheckAsync(manual: true)));
         _autoUpdate = Item("Check for updates every week", null, () => updates.AutoCheck = !updates.AutoCheck);
         menu.Items.Add(_autoUpdate);
-        menu.Items.Add(Item("Quit Telestrip", null, strip.Close));
+        menu.Items.Add(Item("Quit TeleStrip", null, strip.Close));
         menu.Opening += (_, _) => Refresh(strip);
 
-        _icon = new NotifyIcon { Icon = AppIcon(), Text = "Telestrip", ContextMenuStrip = menu, Visible = true };
+        _icon = new NotifyIcon { Icon = AppIcon(), Text = "TeleStrip", ContextMenuStrip = menu, Visible = true };
         _icon.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) strip.ToggleStrip(); };
         _icon.BalloonTipClicked += (_, _) => { if (updates.Available is not null) _ = updates.OfferAsync(); };
-        updates.Notice += text => _icon.ShowBalloonTip(6000, "Telestrip", text, ToolTipIcon.Info);
+        updates.Notice += text => _icon.ShowBalloonTip(6000, "TeleStrip", text, ToolTipIcon.Info);
     }
 
     private static ToolStripMenuItem Item(string text, string? keys, Action action)
@@ -66,7 +66,7 @@ public sealed class TrayIcon : IDisposable
         _startup.Enabled = Startup.Installed;   // a dev build has nothing sensible to start
         _autoUpdate.Checked = strip.Updates.AutoCheck;
         _install.Visible = strip.Updates.Available is not null;
-        _install.Text = strip.Updates.Available is { } r ? $"Install Telestrip {r.Version}" : "";
+        _install.Text = strip.Updates.Available is { } r ? $"Install TeleStrip {r.Version}" : "";
     }
 
     /// <summary>The exe's own icon (assets/telestrip.ico); a drawn fallback if it can't be read.</summary>

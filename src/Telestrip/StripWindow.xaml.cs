@@ -151,7 +151,7 @@ public partial class StripWindow : Window
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Open a script for Telestrip",
+            Title = "Open a script for TeleStrip",
             Filter = "Scripts (*.txt;*.md;*.docx;*.pptx)|*.txt;*.md;*.docx;*.pptx|All files|*.*",
         };
         if (dialog.ShowDialog() == true) LoadFile(dialog.FileName);
@@ -372,7 +372,7 @@ public partial class StripWindow : Window
         {
             _settings.HideFromCapture = false;
             MessageBox.Show("This version of Windows can't hide windows from screen share. " +
-                            "Telestrip will be visible to your audience.", "Telestrip");
+                            "TeleStrip will be visible to your audience.", "TeleStrip");
         }
         UpdateStateUi();
     }

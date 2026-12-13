@@ -1,4 +1,4 @@
-# Telestrip
+# TeleStrip
 
 A teleprompter strip for Windows that sits right under your webcam, follows your voice,
 and stays hidden from screen share, recordings and screenshots.
@@ -7,7 +7,7 @@ and stays hidden from screen share, recordings and screenshots.
 
 - **PowerPoint notes, live:** with "Follow PowerPoint notes" on (the default), open your deck in
   PowerPoint. The strip loads every slide's speaker notes and jumps with the slide you're showing or
-  editing. Telestrip only reads: it never starts PowerPoint or changes a deck.
+  editing. TeleStrip only reads: it never starts PowerPoint or changes a deck.
 - **Paste:** copy your script anywhere, press **Ctrl+Alt+P**.
 - **Drop or open a file:** drag a `.pptx`, `.docx`, `.txt` or `.md` onto the strip, or use
   "Open script file…" in the tray menu. Doing either turns PowerPoint following off.
@@ -33,7 +33,7 @@ On the Windows PC (needs AutoHotkey v2 and the .NET 8 SDK):
 
 ```bat
 scripts\build-all.bat        :: self-contained publish + speech model + licences -> build\Telestrip.zip,
-                             :: then build-installer.bat -> build\Telestrip-Setup.exe and build\Uninstall.exe
+                             :: then build-installer.bat -> build\TeleStrip-Setup.exe and build\Uninstall.exe
 ```
 
 The app ships as one zip inside Setup (about 470 files); Setup records what it unpacked in
@@ -42,16 +42,16 @@ The app ships as one zip inside Setup (about 470 files); Setup records what it u
 
 ## Updates
 
-Like Popper, Telestrip checks this repo's latest GitHub release once a week, a minute after it
+Like Popper, TeleStrip checks this repo's latest GitHub release once a week, a minute after it
 starts (installed copies only; "Check for updates every week" in the tray turns it off), and
-"Check for updates" in the tray checks now. A newer version adds "Install Telestrip x.y.z" to the
-tray. Installing downloads that release's `Telestrip-Setup.exe`, checks it against the SHA-256
-GitHub publishes for it, and runs it with `/upgrade`, which closes Telestrip, replaces its files in
+"Check for updates" in the tray checks now. A newer version adds "Install TeleStrip x.y.z" to the
+tray. Installing downloads that release's `TeleStrip-Setup.exe`, checks it against the SHA-256
+GitHub publishes for it, and runs it with `/upgrade`, which closes TeleStrip, replaces its files in
 place and opens it again. Settings and the last script are kept.
 
 To publish an update: bump `<Version>` in `src/Telestrip/Telestrip.csproj` and `APP_VERSION` in
 `installer/Setup.ahk`, run `scripts\build-all.bat`, then create a GitHub release tagged with the
-version (for example `0.5.0`) and attach `build\Telestrip-Setup.exe`.
+version (for example `0.5.0`) and attach `build\TeleStrip-Setup.exe`.
 
 ## Dev loop (edit on Linux or macOS, build and run on a Windows PC over ssh)
 

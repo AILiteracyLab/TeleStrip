@@ -1,4 +1,4 @@
-Telestrip includes the third-party software below. Each keeps its own licence.
+TeleStrip includes the third-party software below. Each keeps its own licence.
 
 1. Vosk speech recognition library (Vosk.dll, libvosk.dll)
    Copyright 2020-2050 Alpha Cephei Inc. Licensed under the Apache License 2.0 (text in section 6).

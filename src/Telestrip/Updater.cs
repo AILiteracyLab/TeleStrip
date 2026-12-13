@@ -97,33 +97,33 @@ public sealed class Updater
         }
         catch (JsonException)
         {
-            problem = "GitHub sent a reply Telestrip could not read.";
+            problem = "GitHub sent a reply TeleStrip could not read.";
         }
         finally { _busy = false; }
 
         if (problem is not null)
         {
-            if (manual) Show($"Telestrip could not check for updates.\n\n{problem}", MessageBoxImage.Warning);
+            if (manual) Show($"TeleStrip could not check for updates.\n\n{problem}", MessageBoxImage.Warning);
             return;
         }
         if (latest is null || UpdateCheck.Compare(latest.Version, _current) <= 0)
         {
             Available = null;
-            if (manual) Show($"You have the latest version of Telestrip ({CurrentVersion}).", MessageBoxImage.Information);
+            if (manual) Show($"You have the latest version of TeleStrip ({CurrentVersion}).", MessageBoxImage.Information);
             return;
         }
         Available = latest;
         Found?.Invoke(latest);
         if (manual) await OfferAsync();
-        else Notice?.Invoke($"Telestrip {latest.Version} is available. Choose \"Install Telestrip {latest.Version}\" in the tray menu.");
+        else Notice?.Invoke($"TeleStrip {latest.Version} is available. Choose \"Install TeleStrip {latest.Version}\" in the tray menu.");
     }
 
     public async Task OfferAsync()
     {
         if (Available is not { } release) return;
         var answer = MessageBox.Show(
-            $"Telestrip {release.Version} is available. You have {CurrentVersion}.\n\nInstall it now? Telestrip closes and opens again.",
-            "Telestrip", MessageBoxButton.YesNo, MessageBoxImage.Information);
+            $"TeleStrip {release.Version} is available. You have {CurrentVersion}.\n\nInstall it now? TeleStrip closes and opens again.",
+            "TeleStrip", MessageBoxButton.YesNo, MessageBoxImage.Information);
         if (answer == MessageBoxResult.Yes) await InstallAsync();
     }
 
@@ -132,7 +132,7 @@ public sealed class Updater
         if (Available is not { } release || _busy) return;
         if (Application.Current.MainWindow is StripWindow { IsListening: true })
         {
-            Show("Telestrip is listening. Stop listening, then install the update.", MessageBoxImage.Warning);
+            Show("TeleStrip is listening. Stop listening, then install the update.", MessageBoxImage.Warning);
             return;
         }
         // Running from a build folder, or the release has no installer: the releases page is the way.
@@ -147,7 +147,7 @@ public sealed class Updater
         string? problem;
         try
         {
-            Notice?.Invoke($"Downloading Telestrip {release.Version}…");
+            Notice?.Invoke($"Downloading TeleStrip {release.Version}…");
             problem = await DownloadAsync(url, path, release);
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException or IOException)
@@ -159,7 +159,7 @@ public sealed class Updater
         if (problem is not null)
         {
             try { File.Delete(path); } catch (IOException) { }
-            if (MessageBox.Show($"{problem}\n\nOpen the releases page to download it yourself?", "Telestrip",
+            if (MessageBox.Show($"{problem}\n\nOpen the releases page to download it yourself?", "TeleStrip",
                                 MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
                 OpenPage(release);
             return;
@@ -188,7 +188,7 @@ public sealed class Updater
         {
             read.Position = 0;
             var actual = Convert.ToHexString(await SHA256.HashDataAsync(read)).ToLowerInvariant();
-            if (actual != expected) return "The download does not match the file GitHub published, so Telestrip will not run it.";
+            if (actual != expected) return "The download does not match the file GitHub published, so TeleStrip will not run it.";
         }
         return null;
     }
@@ -205,5 +205,5 @@ public sealed class Updater
     }
 
     private static void Show(string text, MessageBoxImage icon) =>
-        MessageBox.Show(text, "Telestrip", MessageBoxButton.OK, icon);
+        MessageBox.Show(text, "TeleStrip", MessageBoxButton.OK, icon);
 }

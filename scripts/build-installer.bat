@@ -2,7 +2,7 @@
 setlocal
 
 echo ========================================
-echo Telestrip - Build Installer
+echo TeleStrip - Build Installer
 echo ========================================
 
 if "%AHK_ROOT%"=="" if exist "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" set "AHK_ROOT=C:\Program Files\AutoHotkey"
@@ -31,14 +31,14 @@ if not exist "%BUILD_DIR%\Uninstall.exe" (
     exit /b 1
 )
 
-if exist "%BUILD_DIR%\Telestrip-Setup.exe" del "%BUILD_DIR%\Telestrip-Setup.exe"
+if exist "%BUILD_DIR%\TeleStrip-Setup.exe" del "%BUILD_DIR%\TeleStrip-Setup.exe"
 echo Compiling Setup...
-"%AHK_COMPILER%" /in "%PROJECT_ROOT%\installer\Setup.ahk" /out "%BUILD_DIR%\Telestrip-Setup.exe" /icon "%ICON%" /base "%AHK_BASE%" /silent verbose
-if not exist "%BUILD_DIR%\Telestrip-Setup.exe" (
+"%AHK_COMPILER%" /in "%PROJECT_ROOT%\installer\Setup.ahk" /out "%BUILD_DIR%\TeleStrip-Setup.exe" /icon "%ICON%" /base "%AHK_BASE%" /silent verbose
+if not exist "%BUILD_DIR%\TeleStrip-Setup.exe" (
     echo ERROR: Setup build failed
     exit /b 1
 )
 
 echo.
-echo Installer built: %BUILD_DIR%\Telestrip-Setup.exe
+echo Installer built: %BUILD_DIR%\TeleStrip-Setup.exe
 exit /b 0
