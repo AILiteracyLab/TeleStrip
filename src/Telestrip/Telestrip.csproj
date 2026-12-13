@@ -8,8 +8,13 @@
     <AssemblyName>Telestrip</AssemblyName>
     <RootNamespace>Telestrip</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
+    <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Vosk" Version="0.3.38" />
+    <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Telestrip.Core\Telestrip.Core.csproj" />
   </ItemGroup>

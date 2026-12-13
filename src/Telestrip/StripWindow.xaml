@@ -9,6 +9,7 @@
         <Border.ContextMenu>
             <ContextMenu>
                 <MenuItem x:Name="PlayItem" Header="Play" Click="OnPlayClick"/>
+                <MenuItem x:Name="VoiceItem" Header="Follow my voice" IsCheckable="True" Click="OnVoiceClick"/>
                 <MenuItem x:Name="RestartItem" Header="Back to start" Click="OnRestartClick"/>
                 <Separator/>
                 <MenuItem x:Name="HideItem" Header="Hide from screen share" IsCheckable="True" Click="OnHideClick"/>
