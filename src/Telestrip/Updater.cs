@@ -12,7 +12,7 @@ using Telestrip.Core;
 namespace Telestrip;
 
 /// <summary>
-/// Checks the GitHub releases of AILiteracyLab/telestrip for a newer version, the way Popper does.
+/// Checks the GitHub releases of AILiteracyLab/TeleStrip for a newer version, the way Popper does.
 /// Installing downloads that release's Telestrip-Setup.exe to %TEMP%, checks it against the SHA-256
 /// GitHub publishes for it, and runs it with /upgrade: Setup closes Telestrip, replaces the files in
 /// place and opens Telestrip again. The automatic check runs at most once a week, a minute after
@@ -20,7 +20,7 @@ namespace Telestrip;
 /// </summary>
 public sealed class Updater
 {
-    private const string Repo = "AILiteracyLab/telestrip";
+    private const string Repo = "AILiteracyLab/TeleStrip";
     private const string ReleasesPage = "https://github.com/" + Repo + "/releases";
     private const string DownloadPrefix = "https://github.com/" + Repo + "/releases/download/";
 
@@ -136,7 +136,7 @@ public sealed class Updater
             return;
         }
         // Running from a build folder, or the release has no installer: the releases page is the way.
-        if (!Startup.Installed || release.SetupUrl is not { } url || !url.StartsWith(DownloadPrefix, StringComparison.Ordinal))
+        if (!Startup.Installed || release.SetupUrl is not { } url || !url.StartsWith(DownloadPrefix, StringComparison.OrdinalIgnoreCase))
         {
             OpenPage(release);
             return;
@@ -194,7 +194,7 @@ public sealed class Updater
     }
 
     private static void OpenPage(ReleaseInfo release) =>
-        Process.Start(new ProcessStartInfo(release.PageUrl.StartsWith("https://github.com/" + Repo, StringComparison.Ordinal)
+        Process.Start(new ProcessStartInfo(release.PageUrl.StartsWith("https://github.com/" + Repo, StringComparison.OrdinalIgnoreCase)
                                                ? release.PageUrl : ReleasesPage) { UseShellExecute = true });
 
     private static HttpClient Client(TimeSpan timeout)
