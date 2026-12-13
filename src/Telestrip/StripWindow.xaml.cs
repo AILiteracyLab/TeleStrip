@@ -110,7 +110,23 @@ public partial class StripWindow : Window
 
     public void ToggleStrip()
     {
-        if (IsVisible) Hide(); else { Show(); DockUnderCamera(); }
+        if (IsVisible) Hide(); else ShowStrip();
+    }
+
+    public void ShowStrip()
+    {
+        Show();
+        DockUnderCamera();
+    }
+
+    /// <summary>Started with Windows: tray, hotkeys and PowerPoint following are live; the strip waits for Ctrl+Alt+T.</summary>
+    public void StartInTray()
+    {
+        // The window needs a handle for hotkeys and the tray needs Loaded: show it once, invisibly, then hide.
+        Opacity = 0;
+        Show();
+        Hide();
+        Opacity = 1;
     }
 
     /// <summary>Clipboard text becomes the script; a copied .pptx/.docx/.txt file is imported.</summary>

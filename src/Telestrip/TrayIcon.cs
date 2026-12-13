@@ -8,7 +8,7 @@ namespace Telestrip;
 public sealed class TrayIcon : IDisposable
 {
     private readonly NotifyIcon _icon;
-    private readonly ToolStripMenuItem _listen, _strip, _hide, _powerPoint, _source;
+    private readonly ToolStripMenuItem _listen, _strip, _hide, _powerPoint, _source, _startup;
 
     public TrayIcon(StripWindow strip)
     {
@@ -28,10 +28,12 @@ public sealed class TrayIcon : IDisposable
         menu.Items.Add(_strip);
         menu.Items.Add(_hide);
         menu.Items.Add(new ToolStripSeparator());
+        _startup = Item("Start with Windows", null, () => Startup.Enabled = !Startup.Enabled);
+        menu.Items.Add(_startup);
         menu.Items.Add(Item("Quit Telestrip", null, strip.Close));
         menu.Opening += (_, _) => Refresh(strip);
 
-        _icon = new NotifyIcon { Icon = DrawIcon(), Text = "Telestrip", ContextMenuStrip = menu, Visible = true };
+        _icon = new NotifyIcon { Icon = AppIcon(), Text = "Telestrip", ContextMenuStrip = menu, Visible = true };
         _icon.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) strip.ToggleStrip(); };
     }
 
@@ -50,9 +52,22 @@ public sealed class TrayIcon : IDisposable
         _strip.Checked = strip.IsVisible;
         _hide.Checked = strip.HideFromCapture;
         _powerPoint.Checked = strip.FollowPowerPoint;
+        _startup.Checked = Startup.Enabled;
+        _startup.Enabled = Startup.Installed;   // a dev build has nothing sensible to start
     }
 
-    /// <summary>A small black strip with a green dot, drawn so there is no icon file to ship.</summary>
+    /// <summary>The exe's own icon (assets/telestrip.ico); a drawn fallback if it can't be read.</summary>
+    private static Icon AppIcon()
+    {
+        try
+        {
+            var exe = Environment.ProcessPath;
+            if (exe is not null && Icon.ExtractAssociatedIcon(exe) is { } icon) return icon;
+        }
+        catch (ArgumentException) { }
+        return DrawIcon();
+    }
+
     private static Icon DrawIcon()
     {
         using var bmp = new Bitmap(32, 32);

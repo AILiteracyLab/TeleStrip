@@ -23,6 +23,23 @@ and stays hidden from screen share, recordings and screenshots.
 
 The tray icon (by the clock) has everything else. Settings live in `%APPDATA%\Telestrip`.
 
+## Installer
+
+Same design and behaviour as the other AI Literacy Lab installers (Popper, AI Text Tools, Simple
+Transcriber, Terminal Talk): AutoHotkey v2 `installer/Setup.ahk` + `installer/Uninstall.ahk`, four
+steps, per-user install to `%LOCALAPPDATA%\Programs\Telestrip`, no admin rights, `/upgrade` mode.
+
+On the Windows PC (needs AutoHotkey v2 and the .NET 8 SDK):
+
+```bat
+scripts\build-all.bat        :: self-contained publish + speech model + licences -> build\Telestrip.zip,
+                             :: then build-installer.bat -> build\Telestrip-Setup.exe and build\Uninstall.exe
+```
+
+The app ships as one zip inside Setup (about 470 files); Setup records what it unpacked in
+`install-files.txt`, and Uninstall removes exactly those files and nothing else.
+`scripts/test-uninstall-files.sh` checks that removal on a copy of the installed folder.
+
 ## Dev loop (edit on Linux or macOS, build and run on a Windows PC over ssh)
 
 ```bash
