@@ -15,7 +15,7 @@ public sealed class SpeechListener : IDisposable
     public const int SampleRate = 16000;
 
     private readonly Model _model;
-    private readonly VoskRecognizer _recognizer;
+    private VoskRecognizer _recognizer;
     private readonly object _gate = new();
     private WaveInEvent? _mic;
     private CancellationTokenSource? _fileFeed;
@@ -34,12 +34,30 @@ public sealed class SpeechListener : IDisposable
     {
         Vosk.Vosk.SetLogLevel(-1);
         _model = new Model(modelPath);
+        _recognizer = MakeRecognizer(vocabulary);
+    }
+
+    /// <summary>A new script: narrow recognition to its words. The model itself stays loaded.</summary>
+    public void SetVocabulary(IEnumerable<string> vocabulary)
+    {
+        var next = MakeRecognizer(vocabulary);
+        lock (_gate)
+        {
+            var old = _recognizer;
+            _recognizer = next;
+            _lastPartial = "";
+            old.Dispose();
+        }
+    }
+
+    private VoskRecognizer MakeRecognizer(IEnumerable<string> vocabulary)
+    {
         var words = vocabulary
             .Select(w => Regex.Replace(w.ToLowerInvariant(), "[^a-z']", "").Trim('\''))
             .Where(w => w.Length > 0)
             .Distinct()
             .Append("[unk]");
-        _recognizer = new VoskRecognizer(_model, SampleRate, JsonSerializer.Serialize(words));
+        return new VoskRecognizer(_model, SampleRate, JsonSerializer.Serialize(words));
     }
 
     public bool IsListening => _mic is not null || _fileFeed is not null;

@@ -17,16 +17,17 @@ public static class ScriptImport
     public static bool CanImport(string path) =>
         Extensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase);
 
-    public static Script FromFile(string path)
-    {
-        var name = Path.GetFileName(path);
-        return Path.GetExtension(path).ToLowerInvariant() switch
+    public static Script FromFile(string path) =>
+        Script.FromSections(SectionsFromFile(path)).From(Path.GetFileName(path));
+
+    /// <summary>A .pptx gives one section per slide; anything else is one untitled section.</summary>
+    public static IReadOnlyList<ScriptSection> SectionsFromFile(string path) =>
+        Path.GetExtension(path).ToLowerInvariant() switch
         {
-            ".pptx" => Script.FromSections(SlideNotes(path)).From(name),
-            ".docx" => Script.Parse(DocxText(path)).From(name),
-            _ => Script.Parse(File.ReadAllText(path)).From(name),
+            ".pptx" => SlideNotes(path),
+            ".docx" => new[] { new ScriptSection("", DocxText(path)) },
+            _ => new[] { new ScriptSection("", File.ReadAllText(path)) },
         };
-    }
 
     /// <summary>Speaker notes per slide, in presentation order. Slides without notes give an empty section.</summary>
     public static IReadOnlyList<ScriptSection> SlideNotes(string pptxPath)

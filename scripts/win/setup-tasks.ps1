@@ -5,7 +5,7 @@ $root = Join-Path $env:USERPROFILE 'telestrip'
 $user = (whoami)
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 5)
-foreach ($t in @(@{n='Telestrip dev run'; f='run.ps1'}, @{n='Telestrip dev shot'; f='shot.ps1'})) {
+foreach ($t in @(@{n='Telestrip dev run'; f='run.ps1'}, @{n='Telestrip dev shot'; f='shot.ps1'}, @{n='Telestrip dev task'; f='task.ps1'})) {
     # conhost --headless: on Windows 11 a plain powershell task opens a visible Windows Terminal window.
     $action = New-ScheduledTaskAction -Execute 'conhost.exe' `
         -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$root\scripts\win\$($t.f)`""

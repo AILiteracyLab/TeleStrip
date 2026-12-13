@@ -4,16 +4,21 @@
         Title="Telestrip"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         Topmost="True" ShowInTaskbar="False" ShowActivated="False"
-        ResizeMode="NoResize" Width="760" Height="132">
+        ResizeMode="NoResize" Width="760" Height="132" AllowDrop="True">
     <Border x:Name="Panel" Background="#FF050505" CornerRadius="0,0,24,24">
         <Border.ContextMenu>
             <ContextMenu>
-                <MenuItem x:Name="PlayItem" Header="Play" Click="OnPlayClick"/>
+                <MenuItem x:Name="PlayItem" Header="Play" InputGestureText="Ctrl+Alt+Space" Click="OnPlayClick"/>
                 <MenuItem x:Name="VoiceItem" Header="Follow my voice" IsCheckable="True" Click="OnVoiceClick"/>
                 <MenuItem x:Name="RestartItem" Header="Back to start" Click="OnRestartClick"/>
                 <Separator/>
+                <MenuItem Header="Paste script" InputGestureText="Ctrl+Alt+P" Click="OnPasteClick"/>
+                <MenuItem Header="Open script file…" Click="OnOpenClick"/>
+                <MenuItem x:Name="PowerPointItem" Header="Follow PowerPoint notes" IsCheckable="True" Click="OnPowerPointClick"/>
+                <Separator/>
                 <MenuItem x:Name="HideItem" Header="Hide from screen share" IsCheckable="True" Click="OnHideClick"/>
                 <Separator/>
+                <MenuItem Header="Hide strip" InputGestureText="Ctrl+Alt+T" Click="OnHideStripClick"/>
                 <MenuItem Header="Quit Telestrip" Click="OnQuitClick"/>
             </ContextMenu>
         </Border.ContextMenu>
@@ -23,6 +28,8 @@
                            FontFamily="Segoe UI" FontSize="27" FontWeight="SemiBold"
                            LineStackingStrategy="BlockLineHeight" LineHeight="38"/>
             </Canvas>
+            <TextBlock x:Name="Notice" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,6"
+                       Foreground="#FF8FA3B0" FontFamily="Segoe UI" FontSize="12" Opacity="0" IsHitTestVisible="False"/>
             <Ellipse x:Name="StateDot" Width="7" Height="7" Margin="0,0,14,10"
                      HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="#FF6B6B6B"/>
         </Grid>

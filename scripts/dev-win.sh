@@ -35,5 +35,13 @@ case "$cmd" in
     ssh "$WIN_HOST" "$PS \"[Convert]::ToBase64String([IO.File]::ReadAllBytes(\\\"\$env:USERPROFILE\\telestrip\\.dev\\$name.png\\\"))\"" \
       | tr -d '\r\n' | base64 -d > "$REPO/shots/$name.png"
     ssh "$WIN_HOST" "type \"$WIN\\.dev\\$name.txt\""; echo; echo "saved $REPO/shots/$name.png" ;;
-  *) echo "usage: $0 sync|build|setup|run [args]|stop|shot <name>" >&2; exit 2 ;;
+  task)  # task <local steps.ps1>: run it in the desktop session, wait, print its output
+    steps="${1:?task needs a .ps1 file}"
+    put_text '.dev\steps.ps1' "$(cat "$steps")"
+    ssh "$WIN_HOST" "del /q \"$WIN\\.dev\\steps.done\" \"$WIN\\.dev\\steps.out\" 2>nul & schtasks /Run /TN \"Telestrip dev task\"" >/dev/null
+    for _ in $(seq 1 240); do
+      if ssh "$WIN_HOST" "if exist \"$WIN\\.dev\\steps.done\" (exit 0) else (exit 1)"; then break; fi; sleep 1
+    done
+    ssh "$WIN_HOST" "type \"$WIN\\.dev\\steps.out\" 2>nul" ;;
+  *) echo "usage: $0 sync|build|setup|run [args]|stop|shot <name>|task <steps.ps1>" >&2; exit 2 ;;
 esac
