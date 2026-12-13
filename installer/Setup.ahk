@@ -13,7 +13,7 @@
 
 ;@Ahk2Exe-SetName Telestrip Setup
 ;@Ahk2Exe-SetDescription Telestrip Setup
-;@Ahk2Exe-SetVersion 0.4.0
+;@Ahk2Exe-SetVersion 0.4.1
 ;@Ahk2Exe-SetCopyright Copyright (c) 2026 Jamie Bykov-Brett
 ;@Ahk2Exe-SetCompanyName Bykov-Brett Enterprises
 ;@Ahk2Exe-SetMainIcon ..\assets\telestrip.ico
@@ -21,7 +21,7 @@
 DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
 
 global APP_NAME := "Telestrip"
-global APP_VERSION := "0.4.0"
+global APP_VERSION := "0.4.1"
 global PUBLISHER := "Jamie Bykov-Brett"
 global UNINSTALL_KEY := "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Telestrip"
 global RUN_KEY := "HKCU\Software\Microsoft\Windows\CurrentVersion\Run"
@@ -144,7 +144,7 @@ BuildWelcome() {
     notice := "
     (
 LICENCE
-Telestrip is copyright (c) 2026 Jamie Bykov-Brett. All rights reserved.
+Telestrip is licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International. You may share it unchanged, with credit, for non-commercial use. The full text is in LICENSE.txt in the install folder.
 
 PROVIDED AS IS
 Telestrip comes with no warranty of any kind.

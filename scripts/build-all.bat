@@ -33,6 +33,7 @@ if errorlevel 1 (
     exit /b 1
 )
 copy /y "%PROJECT_ROOT%\THIRD_PARTY_NOTICES.txt" "%APP_DIR%\" >nul
+copy /y "%PROJECT_ROOT%\LICENSE" "%APP_DIR%\LICENSE.txt" >nul
 mkdir "%APP_DIR%\licenses"
 set "NUGET=%USERPROFILE%\.nuget\packages"
 for /d %%D in ("%NUGET%\microsoft.netcore.app.runtime.win-x64\8.*") do set "RUNTIME_PACK=%%D"

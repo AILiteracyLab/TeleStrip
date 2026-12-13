@@ -11,7 +11,7 @@ put_text() {  # put_text <relative windows path> <text>
 cmd="${1:-}"; shift || true
 case "$cmd" in
   sync)
-    dirs=(); for d in src scripts tests assets installer nuget.config THIRD_PARTY_NOTICES.txt; do [ -e "$REPO/$d" ] && dirs+=("$d"); done
+    dirs=(); for d in src scripts tests assets installer nuget.config THIRD_PARTY_NOTICES.txt LICENSE; do [ -e "$REPO/$d" ] && dirs+=("$d"); done
     tar -C "$REPO" --exclude=bin --exclude=obj -czf - "${dirs[@]}" \
       | ssh "$WIN_HOST" "(if not exist \"$WIN\" mkdir \"$WIN\") & tar -xzf - -C \"$WIN\"" ;;
   build)

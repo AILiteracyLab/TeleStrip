@@ -53,3 +53,14 @@ scripts/dev-win.sh task steps.ps1   # run test steps inside the desktop session
 
 Apps started straight from ssh land in a hidden window station, so `run` and `shot`
 go through scheduled tasks that run inside the logged-on desktop session.
+
+## Licence
+
+CC BY-NC-ND 4.0 (Creative Commons Attribution-NonCommercial-NoDerivatives). See [LICENSE](LICENSE).
+
+Third-party parts (Vosk and its English model, NAudio, the .NET runtime) keep their own licences:
+see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+
+## Developer
+
+(c) 2026 Jamie Bykov-Brett - [Bykov-Brett Enterprises](https://bykovbrett.net/)
