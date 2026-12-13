@@ -13,7 +13,7 @@
 
 ;@Ahk2Exe-SetName Telestrip Setup
 ;@Ahk2Exe-SetDescription Telestrip Setup
-;@Ahk2Exe-SetVersion 0.4.1
+;@Ahk2Exe-SetVersion 0.5.0
 ;@Ahk2Exe-SetCopyright Copyright (c) 2026 Jamie Bykov-Brett
 ;@Ahk2Exe-SetCompanyName Bykov-Brett Enterprises
 ;@Ahk2Exe-SetMainIcon ..\assets\telestrip.ico
@@ -21,7 +21,7 @@
 DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
 
 global APP_NAME := "Telestrip"
-global APP_VERSION := "0.4.1"
+global APP_VERSION := "0.5.0"
 global PUBLISHER := "Jamie Bykov-Brett"
 global UNINSTALL_KEY := "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Telestrip"
 global RUN_KEY := "HKCU\Software\Microsoft\Windows\CurrentVersion\Run"
@@ -154,6 +154,9 @@ Telestrip asks Windows to leave the strip out of screen sharing, recordings and 
 
 YOUR MICROPHONE
 While Telestrip is listening, it uses your microphone to follow your reading. Speech recognition runs on this computer. Your voice is not recorded, stored or sent anywhere.
+
+UPDATES
+Once a week Telestrip asks GitHub whether a newer version has been published. It sends nothing else. Turn this off in the tray menu.
 
 POWERPOINT
 With "Follow PowerPoint notes" on, Telestrip reads the speaker notes of the presentation you have open. It never changes your presentation.

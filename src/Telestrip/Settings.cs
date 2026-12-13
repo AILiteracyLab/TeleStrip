@@ -12,6 +12,8 @@ public sealed class Settings
     public bool FollowPowerPoint { get; set; } = true;
     public List<ScriptSection> LastScript { get; set; } = new();
     public string LastSource { get; set; } = "";
+    public bool CheckForUpdates { get; set; } = true;
+    public DateTime? LastUpdateCheck { get; set; }
 
     private static readonly string Folder =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Telestrip");

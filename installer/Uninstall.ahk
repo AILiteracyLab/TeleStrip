@@ -10,7 +10,7 @@
 
 ;@Ahk2Exe-SetName Telestrip Uninstall
 ;@Ahk2Exe-SetDescription Removes Telestrip
-;@Ahk2Exe-SetVersion 0.4.1
+;@Ahk2Exe-SetVersion 0.5.0
 ;@Ahk2Exe-SetCopyright Copyright (c) 2026 Jamie Bykov-Brett
 ;@Ahk2Exe-SetCompanyName Bykov-Brett Enterprises
 ;@Ahk2Exe-SetMainIcon ..\assets\telestrip.ico

@@ -31,6 +31,7 @@ public partial class App : Application
         //   --audio <wav>      feed a 16 kHz mono WAV instead of the microphone (testing)
         //   --model <dir>      Vosk model folder
         //   --log <file>       append each sentence change, with what was heard (testing)
+        //   --update-as <ver>  check for updates at once, as if this were version <ver> (testing)
         //   <file>             load a .txt, .md, .docx or .pptx
         var options = StripOptions.Parse(e.Args);
         var window = new StripWindow(Settings.Load(), options);
@@ -51,7 +52,7 @@ public partial class App : Application
     }
 }
 
-public sealed record StripOptions(bool ShowInCapture, bool Play, bool Fixed, string? AudioFile, string? ModelPath, string? ScriptPath, string? LogPath)
+public sealed record StripOptions(bool ShowInCapture, bool Play, bool Fixed, string? AudioFile, string? ModelPath, string? ScriptPath, string? LogPath, string? UpdateAs)
 {
     public static StripOptions Parse(string[] args)
     {
@@ -61,9 +62,9 @@ public sealed record StripOptions(bool ShowInCapture, bool Play, bool Fixed, str
             return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
         }
         var script = args.Where((a, i) => !a.StartsWith("--", StringComparison.Ordinal) && !a.StartsWith('/')
-                                          && (i == 0 || args[i - 1] is not ("--audio" or "--model" or "--log")))
+                                          && (i == 0 || args[i - 1] is not ("--audio" or "--model" or "--log" or "--update-as")))
                          .FirstOrDefault();
         return new StripOptions(args.Contains("--show-in-capture"), args.Contains("--play"), args.Contains("--fixed"),
-                                Value("--audio"), Value("--model"), script, Value("--log"));
+                                Value("--audio"), Value("--model"), script, Value("--log"), Value("--update-as"));
     }
 }

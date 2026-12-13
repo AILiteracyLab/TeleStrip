@@ -34,6 +34,7 @@ public partial class StripWindow : Window
     private SpeechListener? _listener;
     private Hotkeys? _hotkeys;
     private TrayIcon? _tray;
+    public Updater Updates { get; }
     private string? _voiceUnavailable;
 
     private bool _voiceMode;
@@ -54,6 +55,7 @@ public partial class StripWindow : Window
         _options = options;
         _voiceMode = settings.VoiceMode && !options.Fixed;
         _follower = new VoiceFollower(_script);
+        Updates = new Updater(settings, options.UpdateAs);
 
         LoadStartupScript();
         SourceInitialized += (_, _) => { ApplyWindowStyles(); RegisterHotkeys(); };
@@ -63,6 +65,8 @@ public partial class StripWindow : Window
             _tray = new TrayIcon(this);
             if (FollowPowerPoint) _powerPoint.Start();
             if (options.Play) SetPlaying(true);
+            if (options.UpdateAs is not null) Updater.RunAfter(TimeSpan.FromSeconds(2), () => _ = Updates.CheckAsync(manual: true));
+            else Updates.ScheduleAutoCheck();
         };
         Viewport.SizeChanged += (_, _) =>
         {
